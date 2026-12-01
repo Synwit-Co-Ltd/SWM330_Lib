@@ -158,17 +158,10 @@ void JPEG_Decode(JPEG_TypeDef * JPEGx, jfif_info_t * jfif_info, jpeg_outset_t * 
 		/* DC Haffman Table */
 		for(j = 0; j < 12; j += 2)
 		{
-			JPEGx->HTABLE[i].DC_CODEWORD[j/2] = (jfif_info->HTable[i].DC.codeWord[j]   << (16 - jfif_info->HTable[i].DC.codeLen[j])) | 
-											    (jfif_info->HTable[i].DC.codeWord[j+1] << (32 - jfif_info->HTable[i].DC.codeLen[j+1]));
-		}
-		for(j = 10; j > 1; j -= 2)
-		{
-			if((jfif_info->HTable[i].DC.codeWord[j+1] == 0) && (jfif_info->HTable[i].DC.codeWord[j] == 0))
-				JPEGx->HTABLE[i].DC_CODEWORD[j/2] = 0xFFFFFFFF;
-			else if(jfif_info->HTable[i].DC.codeWord[j+1] == 0)
-				JPEGx->HTABLE[i].DC_CODEWORD[j/2] = 0xFFFF0000 | (jfif_info->HTable[i].DC.codeWord[j] << (16 - jfif_info->HTable[i].DC.codeLen[j]));
-			else
-				break;
+			uint32_t lo = jfif_info->HTable[i].DC.codeLen[j]   ? ((uint32_t)jfif_info->HTable[i].DC.codeWord[j]   << (16 - jfif_info->HTable[i].DC.codeLen[j]))   : 0xFFFF;
+			uint32_t hi = jfif_info->HTable[i].DC.codeLen[j+1] ? ((uint32_t)jfif_info->HTable[i].DC.codeWord[j+1] << (16 - jfif_info->HTable[i].DC.codeLen[j+1])) : 0xFFFF;
+			
+			JPEGx->HTABLE[i].DC_CODEWORD[j/2] = (hi << 16) | lo;
 		}
 		
 		JPEGx->HTABLE[i].DC_CODELEN[0] = ((jfif_info->HTable[i].DC.codeLen[0]  ? jfif_info->HTable[i].DC.codeLen[0] - 1 : 0) <<  0) |
