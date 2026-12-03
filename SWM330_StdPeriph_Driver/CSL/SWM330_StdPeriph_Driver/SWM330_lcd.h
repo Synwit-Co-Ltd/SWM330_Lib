@@ -4,7 +4,7 @@
 
 typedef struct {
 	uint8_t  ClkDiv;		// 2--65
-	uint8_t  Format;		// LCD_FMT_RGB565, LCD_FMT_RGB888, LCD_FMT_SRGB565, LCD_FMT_SRGB888
+	uint16_t Format;		// LCD_FMT_RGB565, LCD_FMT_RGB888, LCD_FMT_SRGB565, LCD_FMT_SRGB888, ...
 	uint16_t HnPixel;		// Number of horizontal pixels, up to 8192
 	uint16_t VnPixel;		// Number of vertical pixels, up to 8192
 	uint16_t Hfp;			// horizonal front porch, up to 512
@@ -37,6 +37,31 @@ typedef struct {
 #define LCD_FMT_SRGB565	2	// Serial RGB
 #define LCD_FMT_SRGB888	3
 
+#define LCD_FMT_BGR565	0 | (((1 << LCD_OUTCR_BYTE2_Pos) | (0 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_BGR888	1 | (((1 << LCD_OUTCR_BYTE2_Pos) | (0 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SBGR565	2 | (((1 << LCD_OUTCR_BYTE2_Pos) | (0 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SBGR888	3 | (((1 << LCD_OUTCR_BYTE2_Pos) | (0 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+
+#define LCD_FMT_BRG565	0 | (((1 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_BRG888	1 | (((1 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SBRG565	2 | (((1 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SBRG888	3 | (((1 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+
+#define LCD_FMT_GRB565	0 | (((2 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (0 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_GRB888	1 | (((2 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (0 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SGRB565	2 | (((2 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (0 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SGRB888	3 | (((2 << LCD_OUTCR_BYTE2_Pos) | (1 << LCD_OUTCR_BYTE1_Pos) | (0 << LCD_OUTCR_BYTE0_Pos)) << 4)
+
+#define LCD_FMT_GBR565	0 | (((2 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_GBR888	1 | (((2 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SGBR565	2 | (((2 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SGBR888	3 | (((2 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (2 << LCD_OUTCR_BYTE0_Pos)) << 4)
+
+#define LCD_FMT_RBG565	0 | (((0 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_RBG888	1 | (((0 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SRBG565	2 | (((0 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+#define LCD_FMT_SRBG888	3 | (((0 << LCD_OUTCR_BYTE2_Pos) | (2 << LCD_OUTCR_BYTE1_Pos) | (1 << LCD_OUTCR_BYTE0_Pos)) << 4)
+
 #define LCD_SAMPLE_RISE	0	// sample data at rising edge of DOTCLK
 #define LCD_SAMPLE_FALL	1	// sample data at falling edge of DOTCLK
 
@@ -54,6 +79,8 @@ void LCD_Start(LCD_TypeDef * LCDx);
 void LCD_Stop(LCD_TypeDef * LCDx);
 void LCD_ReStart(LCD_TypeDef * LCDx);
 uint32_t LCD_IsBusy(LCD_TypeDef * LCDx);
+
+void LCD_BitOrderRev(LCD_TypeDef * LCDx, bool r, bool g, bool b);
 
 void LCD_INTEn(LCD_TypeDef * LCDx, uint32_t it);
 void LCD_INTDis(LCD_TypeDef * LCDx, uint32_t it);

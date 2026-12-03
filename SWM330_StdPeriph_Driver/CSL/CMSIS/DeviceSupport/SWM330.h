@@ -2664,16 +2664,16 @@ typedef struct {
 
 #define LCD_OUTCR_BYTE0_Pos			0		// LCD_DATA[ 7: 0] output color component: 0 Blue   1 Green   2 Red
 #define LCD_OUTCR_BYTE0_Msk			(0x03 << LCD_OUTCR_BYTE0_Pos)
-#define LCD_OUTCR_BYTE0INV_Pos		2		// LCD_DATA[ 7: 0] output bit order inverse
-#define LCD_OUTCR_BYTE0INV_Msk		(0x01 << LCD_OUTCR_BYTE0INV_Pos)
+#define LCD_OUTCR_BYTE0REV_Pos		2		// LCD_DATA[ 7: 0] output bit order reverse
+#define LCD_OUTCR_BYTE0REV_Msk		(0x01 << LCD_OUTCR_BYTE0REV_Pos)
 #define LCD_OUTCR_BYTE1_Pos			4		// LCD_DATA[15: 8] output color component: 0 Green   1 Red   2 Blue
 #define LCD_OUTCR_BYTE1_Msk			(0x03 << LCD_OUTCR_BYTE1_Pos)
-#define LCD_OUTCR_BYTE1INV_Pos		6		// LCD_DATA[15: 8] output bit order inverse
-#define LCD_OUTCR_BYTE1INV_Msk		(0x01 << LCD_OUTCR_BYTE1INV_Pos)
+#define LCD_OUTCR_BYTE1REV_Pos		6		// LCD_DATA[15: 8] output bit order reverse
+#define LCD_OUTCR_BYTE1REV_Msk		(0x01 << LCD_OUTCR_BYTE1REV_Pos)
 #define LCD_OUTCR_BYTE2_Pos			8		// LCD_DATA[23:16] output color component: 0 Red   1 Blue   2 Green
 #define LCD_OUTCR_BYTE2_Msk			(0x03 << LCD_OUTCR_BYTE2_Pos)
-#define LCD_OUTCR_BYTE2INV_Pos		10		// LCD_DATA[23:16] output bit order inverse
-#define LCD_OUTCR_BYTE2INV_Msk		(0x01 << LCD_OUTCR_BYTE2INV_Pos)
+#define LCD_OUTCR_BYTE2REV_Pos		10		// LCD_DATA[23:16] output bit order reverse
+#define LCD_OUTCR_BYTE2REV_Msk		(0x01 << LCD_OUTCR_BYTE2REV_Pos)
 
 #define LCD_START_GO_Pos			1		// Write 1 Starts data transmission and automatically clears after transmission ends
 #define LCD_START_GO_Msk			(0x01 << LCD_START_GO_Pos)

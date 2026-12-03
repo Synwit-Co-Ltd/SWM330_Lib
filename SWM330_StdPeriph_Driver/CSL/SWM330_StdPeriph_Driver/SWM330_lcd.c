@@ -26,7 +26,7 @@
 * @return
 *******************************************************************************************************************************/
 void LCD_Init(LCD_TypeDef * LCDx, LCD_InitStructure * initStruct)
-{	
+{
 	switch((uint32_t)LCDx)
 	{
 	case ((uint32_t)LCD):
@@ -34,11 +34,17 @@ void LCD_Init(LCD_TypeDef * LCDx, LCD_InitStructure * initStruct)
 		break;
 	}
 	
+	__NOP(); __NOP(); __NOP(); __NOP();
+	
+	LCDx->OUTCR = initStruct->Format >> 4;
+	
+	uint32_t format = initStruct->Format & 0x3;
+	
 	LCDx->CR  = ((initStruct->ClkDiv - 2)  << LCD_CR_CLKDIV_Pos)   |
 				(initStruct->SampleEdge    << LCD_CR_CLKINV_Pos)   |
 				(1                         << LCD_CR_CLKALW_Pos)   |
-				((initStruct->Format & 1)  << LCD_CR_FORMAT_Pos)   |
-			    ((initStruct->Format >> 1) << LCD_CR_MODE_Pos)     |
+				((format & 1)  			   << LCD_CR_FORMAT_Pos)   |
+			    ((format >> 1) 			   << LCD_CR_MODE_Pos)     |
 				(2						   << LCD_CR_PARTSIZE_Pos) |
 				(2                         << LCD_CR_BURSTLEN_Pos) |
 				((1-initStruct->IntEOTEn)  << LCD_CR_AUTORESTA_Pos);
@@ -169,6 +175,36 @@ void LCD_ReStart(LCD_TypeDef * LCDx)
 	}
 	else
 		NVIC_EnableIRQ(LCD_IRQn);
+}
+
+/*******************************************************************************************************************************
+* @brief	LCD bit order reverse
+* @param	LCDx is the LCD to set
+* @param	r: reverse bit order of r compoment
+* @param	g: reverse bit order of g compoment
+* @param	b: reverse bit order of b compoment
+* @return
+* @description
+Pin						P7	P6	P5	P4	P3	P2	P1	P0
+Data  REV=0				D7	D6	D5	D4	D3	D2	D1	D0
+	  REV=1  RGB888		D0	D1	D2	D3	D4	D5	D6	D7
+			 RGB565		D2	D3	D4	D5	D6	D7	D1	D0
+*******************************************************************************************************************************/
+void LCD_BitOrderRev(LCD_TypeDef * LCDx, bool r, bool g, bool b)
+{
+	uint32_t outcr = LCDx->OUTCR & ~(LCD_OUTCR_BYTE0REV_Msk | LCD_OUTCR_BYTE1REV_Msk | LCD_OUTCR_BYTE2REV_Msk);
+	
+	switch(outcr)
+	{
+	case (LCD_FMT_RGB888 >> 4):	outcr |= (r << LCD_OUTCR_BYTE2REV_Pos) | (g << LCD_OUTCR_BYTE1REV_Pos) | (b << LCD_OUTCR_BYTE0REV_Pos);	break;
+	case (LCD_FMT_BGR888 >> 4):	outcr |= (b << LCD_OUTCR_BYTE2REV_Pos) | (g << LCD_OUTCR_BYTE1REV_Pos) | (r << LCD_OUTCR_BYTE0REV_Pos);	break;
+	case (LCD_FMT_BRG888 >> 4):	outcr |= (b << LCD_OUTCR_BYTE2REV_Pos) | (r << LCD_OUTCR_BYTE1REV_Pos) | (g << LCD_OUTCR_BYTE0REV_Pos);	break;
+	case (LCD_FMT_GRB888 >> 4):	outcr |= (g << LCD_OUTCR_BYTE2REV_Pos) | (r << LCD_OUTCR_BYTE1REV_Pos) | (b << LCD_OUTCR_BYTE0REV_Pos);	break;
+	case (LCD_FMT_GBR888 >> 4):	outcr |= (g << LCD_OUTCR_BYTE2REV_Pos) | (b << LCD_OUTCR_BYTE1REV_Pos) | (r << LCD_OUTCR_BYTE0REV_Pos);	break;
+	case (LCD_FMT_RBG888 >> 4):	outcr |= (r << LCD_OUTCR_BYTE2REV_Pos) | (b << LCD_OUTCR_BYTE1REV_Pos) | (g << LCD_OUTCR_BYTE0REV_Pos);	break;
+	}
+	
+	LCDx->OUTCR = outcr;
 }
 
 /*******************************************************************************************************************************
