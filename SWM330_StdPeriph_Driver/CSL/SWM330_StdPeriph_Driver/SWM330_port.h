@@ -102,7 +102,7 @@ void PORT_Init(PORT_TypeDef * PORTx, uint32_t n, uint32_t func, uint32_t digit_i
 #define PORTB_PIN3_GPIO			0
 #define PORTB_PIN3_FUNMUX1		1
 #define PORTB_PIN3_QSPI0_D0		2
-#define PORTB_PIN3_SD_CK		3
+#define PORTB_PIN3_SD_CLK		3
 
 #define PORTB_PIN4_GPIO			0
 #define PORTB_PIN4_FUNMUX0		1
