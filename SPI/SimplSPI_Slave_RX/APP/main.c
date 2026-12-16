@@ -66,11 +66,11 @@ void SPIMstSend(uint8_t buff[], uint32_t count)
 	
 	QSPI_Command(QSPI0, QSPI_Mode_IndirectWrite, &cmdStruct);
 	
-	while(count--)
+	for(int i = 0; i < count; i++)
 	{
 		while(QSPI_FIFOSpace(QSPI0) < 1) __NOP();
 		
-		QSPI0->DRB = buff[count - 1];
+		QSPI0->DRB = buff[i];
 	}
 	
 	while(QSPI_Busy(QSPI0)) __NOP();
@@ -99,9 +99,9 @@ void SPISlvInit(void)
 	SPI_initStruct.TXCompleteIEn = 0;
 	SPI_Init(SPI0, &SPI_initStruct);
 	
-	SPI_INTEn(SPI0, SPI_IT_RX_OVF);			// The SPI no longer receives data after overflow, so the RX FIFO needs to be cleared in the overflow ISR
+	SPI_INTEn(SPI0, SPI_IT_RX_OVF);		// The SPI no longer receives data after overflow, so the RX FIFO needs to be cleared in the overflow ISR
 	
-	SPI0->IE |= (1 << SPI_IE_SSRISE_Pos);	// enable SPI_SSEL rising edge interrupt
+	SPI0->IE |= SPI_IE_SSRISE_Msk;		// enable SPI_SSEL rising edge interrupt
 	
 	SPI_Open(SPI0);
 }
@@ -124,7 +124,7 @@ void SPI0_Handler(void)
 			RXBuffer[RXIndex++] = SPI0->DATA;
 		}
 		
-		SPI0->IF = (1 << SPI_IF_RFTHR_Pos);
+		SPI0->IF = SPI_IF_RFTHR_Msk;
 	}
 	
 	if(SPI0->IF & SPI_IF_SSRISE_Msk)
@@ -134,11 +134,11 @@ void SPI0_Handler(void)
 			RXBuffer[RXIndex++] = SPI0->DATA;
 		}
 		
-		SPI0->IF = (1 << SPI_IF_SSRISE_Pos);
+		SPI0->IF = SPI_IF_SSRISE_Msk;
 		
 		/* detect rising edge on SPI_SSEL pin, so one frame is received */
 		for(uint32_t i = 0; i < RXIndex; i++)
-			printf("%d, ", RXBuffer[i]);
+			printf("%02X, ", RXBuffer[i]);
 		printf("\r\n\r\n");
 		
 		RXIndex = 0;

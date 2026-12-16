@@ -102,7 +102,7 @@ void SPI0_Handler(void)
 		SPI0->IF = SPI_IF_TFE_Msk;	// clear interrupt flag, must clear after filling data to TX FIFO
 	}
 	
-	GPIO_InvBit(GPIOA, PIN3);
+	GPIO_InvBit(GPIOA, PIN5);
 }
 
 
